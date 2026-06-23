@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Discover Pakistan — Land of the Pure</title>
+<meta name="description" content="Explore Pakistan: its breathtaking mountains, ancient cities, vibrant culture, and warm people." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green: #01411c;
+    --green-700: #035d2a;
+    --green-500: #0a7d3f;
+    --gold: #c9a24b;
+    --gold-soft: #e6d8a8;
+    --cream: #f7f4ec;
+    --ink: #14201a;
+    --muted: #5a6b62;
+    --line: rgba(1, 65, 28, 0.12);
+    --shadow: 0 18px 50px -22px rgba(1, 65, 28, 0.45);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.1; font-weight: 600; }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .wrap { width: min(1140px, 92vw); margin: 0 auto; }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247, 244, 236, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .flag {
+    width: 34px; height: 24px; border-radius: 4px; overflow: hidden;
+    display: grid; grid-template-columns: 9px 1fr; box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  }
+  .brand .flag .white { background: #fff; }
+  .brand .flag .field {
+    background: var(--green); position: relative;
+  }
+  .brand .flag .field::before {
+    content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%;
+    background: #fff; top: 50%; left: 52%; transform: translate(-50%, -50%);
+  }
+  .brand .flag .field::after {
+    content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--green); top: 50%; left: 60%; transform: translate(-50%, -50%);
+  }
+  .nav-links { display: flex; gap: 30px; font-size: 0.93rem; font-weight: 500; }
+  .nav-links a { color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 0.9rem; font-weight: 600; transition: transform 0.2s, background 0.2s;
+  }
+  .nav-cta:hover { background: var(--green-700); transform: translateY(-1px); }
+  .menu-btn { display: none; background: none; border: 0; font-size: 1.5rem; color: var(--green); cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 88vh; display: flex; align-items: center;
+    color: #fff; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(1,40,18,0.35) 0%, rgba(1,40,18,0.75) 100%),
+      url("https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=1920&q=80") center/cover;
+    transform: scale(1.05);
+  }
+  .hero-content { position: relative; max-width: 660px; padding: 60px 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft);
+    border: 1px solid rgba(230, 216, 168, 0.4); padding: 7px 15px; border-radius: 999px;
+    backdrop-filter: blur(4px); margin-bottom: 26px;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 700; letter-spacing: -0.02em; }
+  .hero h1 em { font-style: italic; color: var(--gold-soft); }
+  .hero p { font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 22px 0 34px; color: rgba(255,255,255,0.9); max-width: 540px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: #2a2008; padding: 14px 28px; border-radius: 999px;
+    font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 30px -10px rgba(201,162,75,0.7);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(201,162,75,0.8); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12); color: #fff; padding: 14px 28px; border-radius: 999px;
+    font-weight: 600; border: 1px solid rgba(255,255,255,0.35); transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+
+  /* ---------- Stats strip ---------- */
+  .stats {
+    background: var(--green); color: #fff;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat { padding: 34px 20px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12); }
+  .stat:last-child { border-right: 0; }
+  .stat .num { font-family: "Fraunces", serif; font-size: 2.1rem; font-weight: 700; color: var(--gold-soft); }
+  .stat .label { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+  /* ---------- Section base ---------- */
+  section.block { padding: 92px 0; }
+  .section-head { max-width: 640px; margin-bottom: 52px; }
+  .kicker { color: var(--green-500); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .section-head h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin: 12px 0 14px; letter-spacing: -0.01em; }
+  .section-head p { color: var(--muted); font-size: 1.08rem; }
+
+  /* ---------- Destinations ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .card {
+    background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 28px 60px -24px rgba(1,65,28,0.55); }
+  .card .ph { height: 215px; position: relative; overflow: hidden; }
+  .card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+  .card:hover .ph img { transform: scale(1.07); }
+  .card .tag {
+    position: absolute; top: 14px; left: 14px; background: rgba(1,65,28,0.85); color: #fff;
+    font-size: 0.74rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; letter-spacing: 0.04em;
+  }
+  .card .body { padding: 22px 22px 26px; flex: 1; display: flex; flex-direction: column; }
+  .card h3 { font-size: 1.32rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+  .card .more { margin-top: 16px; font-weight: 600; color: var(--green); font-size: 0.92rem; display: inline-flex; gap: 6px; transition: gap 0.2s; }
+  .card:hover .more { gap: 11px; }
+
+  /* ---------- Culture / split ---------- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .split-media {
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/5;
+  }
+  .split-media img { width: 100%; height: 100%; object-fit: cover; }
+  .culture-list { margin-top: 26px; display: grid; gap: 18px; }
+  .culture-item { display: flex; gap: 16px; }
+  .culture-item .dot {
+    flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; background: rgba(10,125,63,0.1);
+    display: grid; place-items: center; font-size: 1.3rem;
+  }
+  .culture-item h4 { font-family: "Inter", sans-serif; font-size: 1.02rem; font-weight: 700; margin-bottom: 2px; }
+  .culture-item p { color: var(--muted); font-size: 0.94rem; }
+
+  /* ---------- Cuisine ---------- */
+  .cuisine { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+  .food-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .food {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px;
+    text-align: center; transition: transform 0.25s, border-color 0.25s;
+  }
+  .food:hover { transform: translateY(-5px); border-color: var(--gold); }
+  .food .emoji { font-size: 2.4rem; }
+  .food h4 { font-family: "Inter", sans-serif; font-size: 1.05rem; margin: 12px 0 6px; }
+  .food p { color: var(--muted); font-size: 0.88rem; }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    background: var(--green); color: #fff; border-radius: 26px; padding: 64px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ""; position: absolute; inset: 0;
+    background: url("https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1600&q=80") center/cover;
+    opacity: 0.14;
+  }
+  .cta > * { position: relative; }
+  .cta h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .cta p { color: rgba(255,255,255,0.85); max-width: 520px; margin: 14px auto 28px; }
+
+  /* ---------- Footer ---------- */
+  footer { background: #08231400; padding: 56px 0 34px; border-top: 1px solid var(--line); }
+  .foot-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 30px; }
+  .foot-brand { max-width: 320px; }
+  .foot-brand p { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+  .foot-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .foot-col h5 { font-family: "Inter", sans-serif; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
+  .foot-col a { display: block; color: var(--muted); font-size: 0.92rem; margin-bottom: 9px; transition: color 0.2s; }
+  .foot-col a:hover { color: var(--green); }
+  .copyright { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .menu-btn { display: block; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+      background: var(--cream); padding: 20px 6vw; gap: 18px; border-bottom: 1px solid var(--line);
+    }
+    .cards, .food-grid { grid-template-columns: repeat(2, 1fr); }
+    .split { grid-template-columns: 1fr; gap: 34px; }
+    .split-media { aspect-ratio: 16/11; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .cta { padding: 44px 26px; }
+  }
+  @media (max-width: 560px) {
+    .cards, .food-grid { grid-template-columns: 1fr; }
+    section.block { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <span class="flag"><span class="white"></span><span class="field"></span></span>
+      Pakistan
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#destinations">Destinations</a>
+      <a href="#culture">Culture</a>
+      <a href="#cuisine">Cuisine</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#plan" class="nav-cta">Plan a Trip</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow">🇵🇰 Land of the Pure</span>
+    <h1>Where mountains meet <em>history</em>.</h1>
+    <p>From the icy crowns of the Karakoram to the bustling bazaars of Lahore, Pakistan is a land of staggering beauty, ancient civilization, and unmatched hospitality.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Explore Destinations</a>
+      <a href="#culture" class="btn-ghost">Discover the Culture</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="num">241M</div><div class="label">People</div></div>
+  <div class="stat"><div class="num">5</div><div class="label">8,000m+ Peaks</div></div>
+  <div class="stat"><div class="num">6</div><div class="label">UNESCO Sites</div></div>
+  <div class="stat"><div class="num">5,000+</div><div class="label">Years of History</div></div>
+</div>
+
+<!-- DESTINATIONS -->
+<section class="block" id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Where to go</span>
+      <h2>Destinations that take your breath away</h2>
+      <p>A country of dramatic contrasts — glaciers and deserts, Mughal monuments and Indus Valley ruins, all within a single border.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="ph"><span class="tag">Gilgit-Baltistan</span><img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?auto=format&fit=crop&w=800&q=80" alt="Snow-capped peaks of the Karakoram range in northern Pakistan" /></div>
+        <div class="body">
+          <h3>Hunza Valley</h3>
+          <p>A storybook valley ringed by 7,000-metre peaks, terraced orchards, and centuries-old forts perched above the Hunza River.</p>
+          <span class="more">Discover Hunza →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><span class="tag">Punjab</span><img src="https://images.unsplash.com/photo-1567606404787-7d7b8b6d5f8e?auto=format&fit=crop&w=800&q=80" alt="The grand Badshahi Mosque in Lahore at golden hour" /></div>
+        <div class="body">
+          <h3>Lahore</h3>
+          <p>The cultural heart of Pakistan — Mughal gardens, the majestic Badshahi Mosque, and food streets that never sleep.</p>
+          <span class="more">Discover Lahore →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><span class="tag">Khyber Pakhtunkhwa</span><img src="https://images.unsplash.com/photo-1614531341773-3bff8b7cb3fc?auto=format&fit=crop&w=800&q=80" alt="Turquoise lake surrounded by green mountains in the Kaghan valley" /></div>
+        <div class="body">
+          <h3>Swat & Kaghan</h3>
+          <p>Emerald valleys, alpine lakes, and pine forests once called "the Switzerland of the East" by visitors and poets alike.</p>
+          <span class="more">Discover the valleys →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><span class="tag">Sindh</span><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Historic architecture under a dramatic sky" /></div>
+        <div class="body">
+          <h3>Karachi</h3>
+          <p>A sprawling coastal metropolis where Arabian Sea breezes, colonial landmarks, and a roaring food scene collide.</p>
+          <span class="more">Discover Karachi →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><span class="tag">Gilgit-Baltistan</span><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" alt="A towering mountain peak reflected in a still lake" /></div>
+        <div class="body">
+          <h3>Skardu</h3>
+          <p>Gateway to K2 and the Deosai Plains — cold deserts, glacial lakes, and the second-highest mountain on Earth.</p>
+          <span class="more">Discover Skardu →</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="ph"><span class="tag">Capital Territory</span><img src="https://images.unsplash.com/photo-1588416936097-41850ab3d86d?auto=format&fit=crop&w=800&q=80" alt="Modern mosque architecture against the Margalla Hills" /></div>
+        <div class="body">
+          <h3>Islamabad</h3>
+          <p>Pakistan's serene, green capital nestled below the Margalla Hills, home to the iconic Faisal Mosque.</p>
+          <span class="more">Discover Islamabad →</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="block" id="culture" style="background:#fff;">
+  <div class="wrap split">
+    <div class="split-media reveal">
+      <img src="https://images.unsplash.com/photo-1609766418204-94aae0ecf4e5?auto=format&fit=crop&w=900&q=80" alt="Colourful traditional Pakistani truck art with intricate patterns" />
+    </div>
+    <div class="reveal">
+      <span class="kicker">A living heritage</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:12px 0 10px;">Culture woven over millennia</h2>
+      <p style="color:var(--muted);">Pakistan sits at the crossroads of South and Central Asia — a meeting point of empires, faiths, and trade routes that shaped one of the world's richest cultural tapestries.</p>
+      <div class="culture-list">
+        <div class="culture-item">
+          <span class="dot">🎨</span>
+          <div><h4>Truck Art</h4><p>Vehicles transformed into rolling canvases of dazzling colour, poetry, and folk motifs.</p></div>
+        </div>
+        <div class="culture-item">
+          <span class="dot">🎶</span>
+          <div><h4>Qawwali & Sufi Music</h4><p>Soul-stirring devotional song carried worldwide by legends like Nusrat Fateh Ali Khan.</p></div>
+        </div>
+        <div class="culture-item">
+          <span class="dot">🕌</span>
+          <div><h4>Mughal Architecture</h4><p>Sandstone forts, marble tombs, and symmetrical gardens that defined an empire.</p></div>
+        </div>
+        <div class="culture-item">
+          <span class="dot">🤝</span>
+          <div><h4>Legendary Hospitality</h4><p>"Mehman Nawazi" — guests are treated as a blessing, welcomed with warmth and chai.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUISINE -->
+<section class="block cuisine" id="cuisine">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-inline:auto;text-align:center;">
+      <span class="kicker">Taste of Pakistan</span>
+      <h2>A feast for every sense</h2>
+      <p>Bold spices, slow-cooked meats, and fragrant rice — Pakistani cuisine is generous, aromatic, and unforgettable.</p>
+    </div>
+    <div class="food-grid">
+      <div class="food reveal"><div class="emoji">🍚</div><h4>Biryani</h4><p>Layered spiced rice with tender meat, saffron, and fried onions.</p></div>
+      <div class="food reveal"><div class="emoji">🍢</div><h4>Seekh Kebab</h4><p>Charcoal-grilled minced meat skewers, smoky and herb-laced.</p></div>
+      <div class="food reveal"><div class="emoji">🫓</div><h4>Nihari</h4><p>Slow-simmered beef stew, the legendary breakfast of Lahore.</p></div>
+      <div class="food reveal"><div class="emoji">🍵</div><h4>Chai</h4><p>Sweet milky tea — and the famous pink Kashmiri chai of the north.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / PLAN -->
+<section class="block" id="plan">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Your adventure begins here</h2>
+      <p>Whether you're chasing summits, history, or flavour, Pakistan welcomes you with open arms and an open heart.</p>
+      <a href="#destinations" class="btn-primary">Start Planning</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="wrap">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="flag"><span class="white"></span><span class="field"></span></span>
+          Pakistan
+        </a>
+        <p>A celebration of the people, places, and heritage of the Islamic Republic of Pakistan. Built as a tribute — content is illustrative.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Explore</h5>
+          <a href="#destinations">Destinations</a>
+          <a href="#culture">Culture</a>
+          <a href="#cuisine">Cuisine</a>
+        </div>
+        <div class="foot-col">
+          <h5>Regions</h5>
+          <a href="#destinations">Punjab</a>
+          <a href="#destinations">Gilgit-Baltistan</a>
+          <a href="#destinations">Sindh</a>
+        </div>
+        <div class="foot-col">
+          <h5>Good to know</h5>
+          <a href="#about">Capital: Islamabad</a>
+          <a href="#about">Currency: PKR (₨)</a>
+          <a href="#about">Languages: Urdu, English</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Discover Pakistan · Pakistan Zindabad 🇵🇰</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.addEventListener('click', e => { if (e.target.tagName === 'A') navLinks.classList.remove('open'); });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 80 + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
